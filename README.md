@@ -49,12 +49,14 @@ Rules are stored in `config/rules.json`.
 Each rule supports:
 
 - `name`: human-readable rule name
+- `enabled`: optional boolean flag, defaults to `true`
 - `pattern`: Python regular expression
 - `severity`: label used in Telegram messages
 - `cooldown_seconds`: minimum delay between notifications for the same rule
 - `dedup_key_template`: optional template built from regex groups or the raw line
 
 The default rules are examples and should be adjusted to your system.
+Set `"enabled": false` to keep a rule in the file without applying it.
 
 ## Usage
 

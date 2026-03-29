@@ -8,6 +8,7 @@
   },
   {
     "name": "SSH invalid user",
+    "enabled": false,
     "pattern": "Invalid user (?P<actor>\\S+) from (?P<source>\\S+)",
     "severity": "warning",
     "cooldown_seconds": 300,

@@ -24,6 +24,21 @@ class RulesTestCase(unittest.TestCase):
         self.assertEqual(matched_rule.name, "SSH failure")
         self.assertEqual(matched_rule.dedup_key_for("line", match), "ssh:root")
 
+    def test_disabled_rule_is_ignored(self) -> None:
+        rule = build_rule(
+            {
+                "name": "Disabled rule",
+                "enabled": False,
+                "pattern": r"Traceback",
+                "severity": "warning",
+                "cooldown_seconds": 60,
+            }
+        )
+
+        matches = list(match_rules([rule], "Traceback (most recent call last):"))
+
+        self.assertEqual(matches, [])
+
 
 if __name__ == "__main__":
     unittest.main()
