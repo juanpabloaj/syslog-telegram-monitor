@@ -81,7 +81,13 @@ uv run python -m unittest discover -s tests -p 'test_*.py'
 
 A sample service unit is available at `systemd/syslog-telegram-monitor.service`.
 
-Review these fields before enabling it:
+The sample unit assumes:
+
+- the repository is deployed at `/srv/syslog-telegram-monitor`
+- `.env` exists at `/srv/syslog-telegram-monitor/.env`
+- the virtual environment has already been created with `uv sync`
+
+Review these fields before enabling it on a different host or path:
 
 - `User`
 - `Group`
@@ -90,3 +96,16 @@ Review these fields before enabling it:
 - `ExecStart`
 
 The service account must be able to read the system journal.
+
+Install and enable the service with:
+
+```bash
+uv sync
+sudo install -m 0644 systemd/syslog-telegram-monitor.service /etc/systemd/system/syslog-telegram-monitor.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now syslog-telegram-monitor.service
+sudo systemctl status --no-pager syslog-telegram-monitor.service
+sudo journalctl -u syslog-telegram-monitor.service -n 50 --no-pager
+```
+
+If the virtual environment was created with a user-managed `uv` runtime stored under a home directory, `ProtectHome=true` can block the interpreter. In that case, set `ProtectHome=false` in the unit file before enabling the service.

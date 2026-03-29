@@ -9,13 +9,16 @@ User=root
 Group=root
 WorkingDirectory=/srv/syslog-telegram-monitor
 EnvironmentFile=/srv/syslog-telegram-monitor/.env
-ExecStart=/srv/syslog-telegram-monitor/.venv/bin/syslog-telegram-monitor
+ExecStart=/srv/syslog-telegram-monitor/.venv/bin/python -m syslog_telegram_monitor.cli
 Restart=always
 RestartSec=5
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
+# If the uv-managed Python runtime lives under a user home directory,
+# change this to false so systemd can execute the interpreter.
 ProtectHome=true
+# ProtectHome=false
 ReadWritePaths=/srv/syslog-telegram-monitor/var
 
 [Install]
