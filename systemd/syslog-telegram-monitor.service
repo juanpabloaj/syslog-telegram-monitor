@@ -1,0 +1,22 @@
+[Unit]
+Description=Journalctl to Telegram monitor
+After=network-online.target systemd-journald.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/srv/syslog-telegram-monitor
+EnvironmentFile=/srv/syslog-telegram-monitor/.env
+ExecStart=/srv/syslog-telegram-monitor/.venv/bin/syslog-telegram-monitor
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/syslog-telegram-monitor/var
+
+[Install]
+WantedBy=multi-user.target

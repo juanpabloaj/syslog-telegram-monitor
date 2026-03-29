@@ -1,0 +1,1 @@
+"""Syslog Telegram monitor package."""

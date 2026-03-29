@@ -1,0 +1,129 @@
+[
+  {
+    "name": "SSH authentication failure",
+    "pattern": "Failed password for(?: invalid user)? (?P<actor>\\S+) from (?P<source>\\S+)",
+    "severity": "warning",
+    "cooldown_seconds": 300,
+    "dedup_key_template": "ssh-failed:{actor}:{source}"
+  },
+  {
+    "name": "SSH invalid user",
+    "pattern": "Invalid user (?P<actor>\\S+) from (?P<source>\\S+)",
+    "severity": "warning",
+    "cooldown_seconds": 300,
+    "dedup_key_template": "ssh-invalid-user:{actor}:{source}"
+  },
+  {
+    "name": "SSH maximum authentication attempts",
+    "pattern": "maximum authentication attempts exceeded for (?P<actor>\\S+) from (?P<source>\\S+)",
+    "severity": "warning",
+    "cooldown_seconds": 300,
+    "dedup_key_template": "ssh-max-auth:{actor}:{source}"
+  },
+  {
+    "name": "sudo authentication failure",
+    "pattern": "sudo: .*authentication failure",
+    "severity": "warning",
+    "cooldown_seconds": 300
+  },
+  {
+    "name": "Fail2ban ban",
+    "pattern": "fail2ban.*Ban (?P<source>\\S+)",
+    "severity": "warning",
+    "cooldown_seconds": 300,
+    "dedup_key_template": "fail2ban-ban:{source}"
+  },
+  {
+    "name": "Fail2ban error",
+    "pattern": "fail2ban.*(ERROR|CRITICAL)",
+    "severity": "critical",
+    "cooldown_seconds": 600
+  },
+  {
+    "name": "Systemd service failed",
+    "pattern": "(?P<unit>[a-zA-Z0-9_.@-]+\\.service): Failed with result '(?P<result>[^']+)'",
+    "severity": "critical",
+    "cooldown_seconds": 600,
+    "dedup_key_template": "systemd-failed:{unit}:{result}"
+  },
+  {
+    "name": "Systemd service entered failed state",
+    "pattern": "(?P<unit>[a-zA-Z0-9_.@-]+\\.service): Main process exited, code=(?P<code>[^,]+), status=(?P<status>[^ ]+)",
+    "severity": "critical",
+    "cooldown_seconds": 600,
+    "dedup_key_template": "systemd-main-process:{unit}:{code}:{status}"
+  },
+  {
+    "name": "Systemd service restart loop",
+    "pattern": "Start request repeated too quickly for (?P<unit>[a-zA-Z0-9_.@-]+\\.service)",
+    "severity": "critical",
+    "cooldown_seconds": 900,
+    "dedup_key_template": "systemd-restart-loop:{unit}"
+  },
+  {
+    "name": "Kernel out of memory",
+    "pattern": "Out of memory|oom-kill|Killed process \\d+",
+    "severity": "critical",
+    "cooldown_seconds": 900
+  },
+  {
+    "name": "Kernel panic",
+    "pattern": "Kernel panic|kernel panic",
+    "severity": "critical",
+    "cooldown_seconds": 1800
+  },
+  {
+    "name": "Kernel I/O error",
+    "pattern": "I/O error|Buffer I/O error|blk_update_request: I/O error",
+    "severity": "critical",
+    "cooldown_seconds": 900
+  },
+  {
+    "name": "Disk filesystem error",
+    "pattern": "EXT4-fs error|XFS \\([^)]+\\): Corruption|BTRFS error",
+    "severity": "critical",
+    "cooldown_seconds": 900
+  },
+  {
+    "name": "Disk full warning",
+    "pattern": "No space left on device",
+    "severity": "critical",
+    "cooldown_seconds": 900
+  },
+  {
+    "name": "Kernel network link down",
+    "pattern": "(Link is Down|NIC Link is Down|link down)",
+    "severity": "warning",
+    "cooldown_seconds": 300
+  },
+  {
+    "name": "Kernel network reset",
+    "pattern": "Connection reset by peer|NETDEV WATCHDOG|transmit queue .* timed out",
+    "severity": "warning",
+    "cooldown_seconds": 300
+  },
+  {
+    "name": "Segmentation fault",
+    "pattern": "segfault",
+    "severity": "critical",
+    "cooldown_seconds": 600
+  },
+  {
+    "name": "Docker container exited",
+    "pattern": "docker.*(container|shim).*exit(ed)?",
+    "severity": "warning",
+    "cooldown_seconds": 300
+  },
+  {
+    "name": "Docker daemon error",
+    "pattern": "(dockerd|docker).*\\b(error|fatal)\\b",
+    "severity": "critical",
+    "cooldown_seconds": 600
+  },
+  {
+    "name": "Application error log",
+    "pattern": "\\b(ERROR|CRITICAL|FATAL|Traceback|Unhandled exception)\\b",
+    "severity": "warning",
+    "cooldown_seconds": 300
+  }
+]
